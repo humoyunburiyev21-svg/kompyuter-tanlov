@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kompyuter Tanlash Qollanmasi | Pro Versiya</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --icon-bg: #eff6ff;
+            --shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        /* Qorong'i rejim ranglari */
+        body.dark-mode {
+            --primary: #3b82f6;
+            --primary-hover: #60a5fa;
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --icon-bg: #1e293b;
+            --shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 850px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            transition: background-color 0.3s;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        h2 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .actions button {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+            margin-left: 10px;
+        }
+
+        .actions button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .primary-btn {
+            background: var(--primary) !important;
+            color: #fff !important;
+            border: none !important;
+        }
+
+        .primary-btn:hover {
+            background: var(--primary-hover) !important;
+            color: #fff !important;
+        }
+
+        .selector-group {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            cursor: pointer;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            transition: all 0.3s ease;
+        }
+
+        select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        .results {
+            display: none;
+            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 20px 15px;
+            border-bottom: 1px solid var(--border);
+            transition: transform 0.2s ease, background-color 0.2s;
+            border-radius: 8px;
+        }
+
+        .spec-item:last-child {
+            border-bottom: none;
+        }
+
+        .spec-item:hover {
+            background-color: var(--border);
+            transform: translateX(5px);
+        }
+
+        .icon {
+            font-size: 28px;
+            margin-right: 20px;
+            background: var(--icon-bg);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            min-width: 35px;
+            text-align: center;
+        }
+
+        .details h4 {
+            margin: 0 0 8px 0;
+            font-size: 17px;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .details p {
+            margin: 0;
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Qog'ozga chop etish sozlamalari */
+        @media print {
+            body { background: #fff; padding: 0; color: #000; }
+            .container { box-shadow: none; border: none; padding: 0; }
+            .actions, .selector-group label, select { display: none; }
+            .spec-item { break-inside: avoid; border-bottom: 1px solid #ccc; }
+            .icon { border: none; }
+            h2::after {
+                content: " - Do'kon uchun xotirasnoma";
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>💻 Interaktiv Kompyuter Tanlovi</h2>
+        <div class="actions">
+            <button onclick="toggleTheme()" id="themeBtn" title="Tungi/Kunduzgi rejim">🌙</button>
+            <button onclick="window.print()" class="primary-btn" title="PDF qilish yoki printerdan chiqarish">📥 Saqlash</button>
+        </div>
+    </div>
+    
+    <div class="selector-group">
+        <label for="useCase">Talabaning asosiy maqsadi nimadan iborat?</label>
+        <select id="useCase" onchange="showSpecs()">
+            <option value="" disabled selected>-- Maqsadni belgilang --</option>
+            <option value="office">📚 Gumanitar ta'lim, Word/Excel va Kino ko'rish</option>
+            <option value="it">👨‍💻 Dasturlash va IT sohasida o'qish (Web, AI, Mobile)</option>
+            <option value="heavy">🏛️ Arxitektura (Revit/AutoCAD) va O'yinlar (CS2)</option>
+        </select>
+    </div>
+
+    <div id="resultsCard" class="results">
+        </div>
+</div>
+
+<script>
+    const specData = {
+        office: [
+            { icon: "🧠", title: "Protsessor (CPU)", desc: "<span class='highlight'>Intel Core i3 (12/13-avlod)</span> yoki <span class='highlight'>AMD Ryzen 3</span>. Energiyani kam sarflaydigan 'U' seriyali modellari tavsiya etiladi." },
+            { icon: "⚡", title: "Tezkor xotira (RAM)", desc: "<span class='highlight'>8GB (DDR4)</span>. Bir vaqtning o'zida brauzerda 10-15 ta oyna va Office dasturlarini qotmasdan ishlatish uchun yetarli." },
+            { icon: "💾", title: "Doimiy xotira (SSD)", desc: "<span class='highlight'>256GB yoki 512GB M.2 NVMe</span>. Asosiysi HDD emas, SSD bo'lishi shart." },
+            { icon: "📺", title: "Ekran va GPU", desc: "15.6 dyuym FHD (1920x1080), <span class='highlight'>IPS matrisa</span> ko'zni charchatmaydi. Alohida videokarta shart emas." },
+            { icon: "🏷️", title: "Bozor narxi va Modellar", desc: "Tahminiy byudjet: <span class='highlight'>$350 - $450</span>.<br>Tavsiya: <i>Lenovo IdeaPad 3, HP 15s, Asus VivoBook 15, Acer Aspire 3.</i>" }
+        ],
+        it: [
+            { icon: "🧠", title: "Protsessor (CPU)", desc: "<span class='highlight'>Intel Core i5 (12/13-avlod)</span> yoki <span class='highlight'>AMD Ryzen 5</span>. Kod kompilatsiyasi va lokal serverlar uchun 'P' yoki 'H' seriya maqsadga muvofiq." },
+            { icon: "⚡", title: "Tezkor xotira (RAM)", desc: "<span class='highlight'>16GB (DDR4/DDR5)</span>. Dasturchilar uchun eng muhim qism. Docker, VS Code va Chrome bir vaqtda ishlashi uchun 8GB kamlik qiladi." },
+            { icon: "💾", title: "Doimiy xotira (SSD)", desc: "<span class='highlight'>512GB M.2 NVMe</span>. Dasturlash muhitlari va kutubxonalar ko'p joy oladi." },
+            { icon: "📺", title: "Ekran va GPU", desc: "Alohida videokarta shart emas (Intel Iris Xe yetarli). Ekran 14 yoki 15.6 dyuym IPS bo'lishi klaviaturada uzoq vaqt ishlashga qulaylik yaratadi." },
+            { icon: "🏷️", title: "Bozor narxi va Modellar", desc: "Tahminiy byudjet: <span class='highlight'>$500 - $700</span>.<br>Tavsiya: <i>Lenovo ThinkPad, HP Pavilion/ProBook, Asus ZenBook, MacBook Air M1.</i>" }
+        ],
+        heavy: [
+            { icon: "🧠", title: "Protsessor (CPU)", desc: "<span class='highlight'>Intel Core i7 (13/14-avlod, H/HX)</span> yoki <span class='highlight'>AMD Ryzen 7</span>. Og'ir 3D modellarini hisoblash uchun kuchli hisoblash quvvati zarur." },
+            { icon: "⚡", title: "Tezkor xotira (RAM)", desc: "<span class='highlight'>16GB yoki 32GB (DDR5, 4800MHz+)</span>. Revit yoki AutoCAD kabi dasturlarda katta loyihalar qotib qolmasligi uchun." },
+            { icon: "🎨", title: "Videokarta (GPU)", desc: "<span class='highlight'>NVIDIA RTX 3050 (4/6GB), RTX 4050 yoki RTX 4060</span>. Grafik render qilish va CS2 kabi o'yinlarda barqaror FPS (kadrlar soni) ushlash uchun ajratilgan videokarta shart!" },
+            { icon: "📺", title: "Ekran va Sovutish", desc: "<span class='highlight'>144Hz yoki 165Hz</span> yangilanish tezligi, 100% sRGB. Ikkita kulerli baquvvat sovutish tizimi bo'lishiga e'tibor bering." },
+            { icon: "🏷️", title: "Bozor narxi va Modellar", desc: "Tahminiy byudjet: <span class='highlight'>$800 - $1300+</span>.<br>Tavsiya: <i>HP Omen, Lenovo Legion 5 / LOQ, Asus ROG Strix / TUF, Acer Predator.</i>" }
+        ]
+    };
+
+    function showSpecs() {
+        const select = document.getElementById("useCase");
+        const resultsContainer = document.getElementById("resultsCard");
+        const selectedValue = select.value;
+
+        if (!selectedValue) return;
+
+        resultsContainer.innerHTML = "";
+        
+        specData[selectedValue].forEach((item, index) => {
+            const specElement = document.createElement("div");
+            specElement.className = "spec-item";
+            // Animatsiya ketma-ketligi uchun
+            specElement.style.animationDelay = `${index * 0.1}s`;
+            
+            specElement.innerHTML = `
+                <div class="icon">${item.icon}</div>
+                <div class="details">
+                    <h4>${item.title}</h4>
+                    <p>${item.desc}</p>
+                </div>
+            `;
+            resultsContainer.appendChild(specElement);
+        });
+
+        resultsContainer.style.display = "block";
+    }
+
+    // Tungi rejimni o'zgartirish funksiyasi
+    function toggleTheme() {
+        const body = document.body;
+        const btn = document.getElementById("themeBtn");
+        
+        body.classList.toggle("dark-mode");
+        
+        if(body.classList.contains("dark-mode")) {
+            btn.innerHTML = "☀️";
+            btn.title = "Kunduzgi rejimga o'tish";
+        } else {
+            btn.innerHTML = "🌙";
+            btn.title = "Tungi rejimga o'tish";
+        }
+    }
+</script>
+
+</body>
+</html>
